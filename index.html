@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የክወናና የዕይታ ጥበባት (PVA) የ3ኛ ክፍል ሞዴል ፈተና</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Fira Sans', 'Noto Sans Ethiopic', 'sans-serif'],
+                    },
+                    colors: {
+                        ethiopianGreen: '#078930',
+                        ethiopianYellow: '#FCD116',
+                        ethiopianRed: '#DA121A',
+                        slateDark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Fira Sans', 'Noto Sans Ethiopic', sans-serif;
+            background-color: #f8fafc;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- Top Premium Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-gradient-to-tr from-emerald-600 via-amber-500 to-red-500 rounded-xl shadow-md text-white flex items-center justify-center">
+                    <i class="fa-solid fa-palette text-xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-emerald-700 via-amber-600 to-red-600 bg-clip-text text-transparent">PVA Model Exam</h1>
+                    <p class="text-xs text-slate-500 font-medium">ክፍል 3 የክወናና የዕይታ ጥበባት ትምህርት</p>
+                </div>
+            </div>
+            
+            <!-- Dynamic Status Header -->
+            <div class="flex items-center space-x-4">
+                <div id="narratorControl" class="hidden sm:flex items-center space-x-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                    </span>
+                    <span class="text-xs font-semibold text-slate-600 flex items-center gap-1">
+                        <i class="fa-solid fa-microphone-lines text-amber-500"></i> British Voice
+                    </span>
+                </div>
+                
+                <div class="flex items-center space-x-1.5">
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                    <span id="activeUserBadge" class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200 max-w-[120px] truncate">Guest Student</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8">
+        
+        <!-- ================= START SCREEN ================= -->
+        <div id="startScreen" class="max-w-2xl mx-auto bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden mt-6 transition-all duration-300">
+            <!-- Ethiopian Cultural Header Banner -->
+            <div class="h-4 bg-gradient-to-r from-emerald-500 via-yellow-400 to-red-500"></div>
+            <div class="p-8 text-center bg-gradient-to-b from-slate-50 to-white border-b border-slate-100">
+                <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider rounded-full">Primary Level Assessment</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-3 font-sans">የክወናና የዕይታ ጥበባት ሞዴል ፈተና</h2>
+                <p class="text-sm text-slate-500 mt-2">Performing and Visual Arts (PVA) Grade 3 Standard Exam</p>
+            </div>
+            
+            <form id="studentRegisterForm" class="p-8 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-2">
+                            <i class="fa-solid fa-user text-slate-400"></i> የተማሪ ስም (Full Name) <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="studentName" required
+                               placeholder="예: አልማዝ ከበደ"
+                               class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition duration-150">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card text-slate-400"></i> መለያ ቁጥር (ID Number) <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="studentId" required
+                               placeholder="예: PVA/3/1024"
+                               class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition duration-150">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-school text-slate-400"></i> ክፍል (Section) <span class="text-red-500">*</span>
+                    </label>
+                    <select id="studentClass" required
+                            class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition duration-150 bg-white">
+                        <option value="">ክፍል ይምረጡ (Select Section)</option>
+                        <option value="A">ክፍል 3-A</option>
+                        <option value="B">ክፍል 3-B</option>
+                        <option value="C">ክፍል 3-C</option>
+                        <option value="D">ክፍል 3-D</option>
+                    </select>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl p-5 border border-amber-100 flex gap-4 items-start">
+                    <div class="p-2 bg-amber-100 text-amber-700 rounded-lg">
+                        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                    </div>
+                    <div class="text-xs sm:text-sm text-amber-800 space-y-1">
+                        <p class="font-bold">መመሪያዎች (Instructions):</p>
+                        <p>• ፈተናው በአጠቃላይ <strong>60 ጥያቄዎችን</strong> ይዟል (60 questions total).</p>
+                        <p>• ጥያቄዎችን በሚመልሱበት ወቅት ትክክለኛውን ወይም የተሳሳተውን ወዲያውኑ ማየት ይችላሉ።</p>
+                        <p>• የድምፅ ማብራሪያ ለመስማት <strong>"Narrate"</strong> የሚለውን ቁልፍ ይጫኑ።</p>
+                    </div>
+                </div>
+
+                <button type="submit" 
+                        class="w-full py-4 px-6 bg-gradient-to-r from-emerald-600 via-amber-500 to-red-600 text-white font-bold rounded-2xl shadow-lg hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center space-x-2 text-lg">
+                    <span>ፈተናውን ጀምር (Start Exam)</span>
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+            </form>
+        </div>
+
+
+        <!-- ================= QUIZ PLAYGROUND SCREEN ================= -->
+        <div id="quizScreen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- LEFT COLUMN: Question Wizard / Sidebar Navigation Map (lg:col-span-4) -->
+            <div class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl shadow-md p-5 sticky top-24 max-h-[80vh] overflow-y-auto custom-scrollbar flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-emerald-600"></i> የጥያቄዎች ማውጫ
+                        </h3>
+                        <span id="quizSectionBadge" class="text-xs px-2.5 py-1 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-md font-bold">Matching</span>
+                    </div>
+
+                    <!-- Progress Stats bar -->
+                    <div class="mb-4">
+                        <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                            <span id="progressPercent">0% Completed</span>
+                            <span id="progressCount">0 / 60</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div id="progressBarFill" class="h-full bg-gradient-to-r from-emerald-500 to-amber-500 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Legend -->
+                    <div class="grid grid-cols-2 gap-2 text-[11px] mb-4 p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-2.5 h-2.5 rounded bg-slate-200 inline-block border border-slate-300"></span> Unanswered
+                        </div>
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-2.5 h-2.5 rounded bg-amber-500 inline-block"></span> Current
+                        </div>
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Checked/Done
+                        </div>
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-2.5 h-2.5 rounded bg-purple-500 inline-block"></span> Flagged
+                        </div>
+                    </div>
+
+                    <!-- Question Numbers Quick Jump Map -->
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">ክፍል ፩፡ ማዛመድ (1-10)</span>
+                            <div id="mapPart1" class="grid grid-cols-5 gap-1.5"></div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">ክፍል ፪፡ ክፍት ቦታ መሙላት (11-20)</span>
+                            <div id="mapPart2" class="grid grid-cols-5 gap-1.5"></div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">ክፍል ፫፡ እውነት/ሀሰት (21-30)</span>
+                            <div id="mapPart3" class="grid grid-cols-5 gap-1.5"></div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">ክፍል ፬፡ ምርጫ (31-60)</span>
+                            <div id="mapPart4" class="grid grid-cols-5 gap-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flag for review button -->
+                <button id="flagReviewBtn" class="mt-6 w-full py-2.5 border border-purple-200 text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition duration-200">
+                    <i class="fa-regular fa-flag"></i> ይህንን ጥያቄ ምልክት አድርግ (Flag for Review)
+                </button>
+            </div>
+
+            <!-- RIGHT COLUMN: Interactive Question Presentation Screen (lg:col-span-8) -->
+            <div class="lg:col-span-8 space-y-6">
+                <!-- Main Question Card -->
+                <div class="bg-white border border-slate-200 rounded-3xl shadow-md overflow-hidden relative">
+                    <!-- Status Header Indicator -->
+                    <div class="bg-gradient-to-r from-emerald-500/20 via-amber-500/20 to-red-500/20 px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span id="questionCategoryHeader" class="text-xs font-bold text-slate-600 bg-white/80 px-2.5 py-1 rounded-full border border-slate-200 uppercase">Part I</span>
+                            <span id="questionNumLabel" class="text-sm font-semibold text-slate-700">ጥያቄ 1 ከ 60</span>
+                        </div>
+                        <!-- Audio Narrator Feature -->
+                        <button id="narratorBtn" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-full font-bold text-xs flex items-center gap-2 transition active:scale-95 shadow">
+                            <i id="narratorIcon" class="fa-solid fa-volume-high animate-bounce text-amber-400"></i> 
+                            <span>Narrate explanation</span>
+                        </button>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <!-- Amharic Statement -->
+                        <div class="space-y-2">
+                            <h3 id="questionTextAmharic" class="text-lg sm:text-xl font-bold leading-relaxed text-slate-900">
+                                Loading question...
+                            </h3>
+                            <p id="questionTextEnglish" class="text-xs sm:text-sm text-slate-400 italic">
+                                Loading Translation...
+                            </p>
+                        </div>
+
+                        <!-- Response input container dynamically loaded based on question type -->
+                        <div id="dynamicInputContainer" class="py-2">
+                            <!-- Dynamic Content Rendered Here -->
+                        </div>
+
+                        <!-- Instant Action Controllers inside card -->
+                        <div class="flex flex-col sm:flex-row sm:justify-between items-center gap-3 pt-4 border-t border-slate-100">
+                            <button id="checkAnswerBtn" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-md transition duration-200 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i> መልስህን ፈትሽ (Check Answer)
+                            </button>
+                            <div class="flex items-center space-x-2 w-full sm:w-auto">
+                                <button id="prevBtn" class="flex-1 sm:flex-initial px-5 py-3 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl font-semibold text-sm transition duration-200 flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-arrow-left"></i> ወደ ኋላ
+                                </button>
+                                <button id="nextBtn" class="flex-1 sm:flex-initial px-5 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-semibold text-sm transition duration-200 flex items-center justify-center gap-1">
+                                    <span>ቀጣይ</span> <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback & Bilingual Explanations (Animated sliding card) -->
+                <div id="feedbackCard" class="hidden bg-white border border-slate-200 rounded-3xl shadow-md overflow-hidden transform scale-95 opacity-0 transition-all duration-300">
+                    <div id="feedbackBanner" class="px-6 py-3 text-white font-bold flex items-center justify-between text-sm">
+                        <span id="feedbackStatusText">Correct!</span>
+                        <i id="feedbackStatusIcon" class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider block mb-1">Amharic Explanation / ማብራሪያ</span>
+                            <p id="explanationAmharic" class="text-sm font-semibold text-slate-700 leading-relaxed">
+                                ...
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100">
+                            <span class="text-[11px] font-bold text-amber-600 uppercase tracking-wider block mb-1">English Explanation</span>
+                            <p id="explanationEnglish" class="text-sm text-slate-500 leading-relaxed italic">
+                                ...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Submit / Fast Finisher panel -->
+                <div class="bg-gradient-to-r from-red-50 to-amber-50 border border-red-100 rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800">ሁሉንም ጥያቄዎች መልሰህ ጨርሰሃል?</h4>
+                        <p class="text-xs text-slate-500">ይህንን ቁልፍ ስትጫን ሙሉ ፈተናው ይዘጋና ነጥብህ ይታያል</p>
+                    </div>
+                    <button id="finalSubmitBtn" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-xs shadow-md transition duration-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-paper-plane"></i> ፈተናውን አስረክብ (Submit)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= RESULTS & TEACHER DASHBOARD SCREEN ================= -->
+        <div id="resultScreen" class="hidden max-w-4xl mx-auto space-y-6">
+            
+            <!-- Beautiful Dashboard Card -->
+            <div class="bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden">
+                <!-- Ethiopian Tri-Color ribbon -->
+                <div class="h-4 bg-gradient-to-r from-emerald-500 via-yellow-400 to-red-500"></div>
+                <div class="p-6 sm:p-8 bg-gradient-to-b from-slate-50 to-white border-b border-slate-100 text-center">
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold uppercase rounded-full">Exam Successfully Submitted</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-3">የውጤት መግለጫ ሰሌዳ (Results Dashboard)</h2>
+                    <p class="text-sm text-slate-500 mt-1">Grade 3 Performing & Visual Arts Model Assessment</p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+                    <!-- Student Identity Metadata -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 bg-slate-50 border border-slate-200 rounded-2xl">
+                        <div>
+                            <span class="text-xs text-slate-400 font-bold uppercase">የተማሪ ስም / Student Name:</span>
+                            <p id="resStudentName" class="text-base font-bold text-slate-800">--</p>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-bold uppercase">መለያ ቁጥር / ID Number:</span>
+                            <p id="resStudentId" class="text-base font-bold text-slate-800">--</p>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-bold uppercase">ክፍል / Section:</span>
+                            <p id="resStudentClass" class="text-base font-bold text-slate-800">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Circular Chart & Core Score Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-4 flex flex-col items-center justify-center p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                            <div class="relative w-36 h-36 flex items-center justify-center">
+                                <!-- SVG Circular Progress -->
+                                <svg class="w-full h-full transform -rotate-90">
+                                    <circle cx="72" cy="72" r="64" stroke="#e2e8f0" stroke-width="12" fill="transparent" />
+                                    <circle id="scoreCircle" cx="72" cy="72" r="64" stroke="#059669" stroke-width="12" fill="transparent" 
+                                            stroke-dasharray="402" stroke-dashoffset="402" class="transition-all duration-1000 ease-out" />
+                                </svg>
+                                <div class="absolute text-center">
+                                    <span id="scorePercentValue" class="text-3xl font-extrabold text-slate-800">0%</span>
+                                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Overall Score</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-8 grid grid-cols-2 gap-4">
+                            <div class="p-5 bg-emerald-50 rounded-2xl border border-emerald-100">
+                                <span class="text-xs font-bold text-emerald-800 uppercase block mb-1">ትክክለኛ መልሶች</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="correctScoreCount" class="text-3xl font-extrabold text-emerald-700">0</span>
+                                    <span class="text-xs text-emerald-600 font-semibold">ከ 60 ጥያቄ</span>
+                                </div>
+                            </div>
+                            <div class="p-5 bg-red-50 rounded-2xl border border-red-100">
+                                <span class="text-xs font-bold text-red-800 uppercase block mb-1">የተሳሳቱ መልሶች</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="wrongScoreCount" class="text-3xl font-extrabold text-red-700">0</span>
+                                    <span class="text-xs text-red-600 font-semibold">ከ 60 ጥያቄ</span>
+                                </div>
+                            </div>
+                            <div class="p-5 bg-purple-50 rounded-2xl border border-purple-100">
+                                <span class="text-xs font-bold text-purple-800 uppercase block mb-1">ያልተመለሱ/የታለፉ</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="skippedScoreCount" class="text-3xl font-extrabold text-purple-700">0</span>
+                                    <span class="text-xs text-purple-600 font-semibold">ከ 60 ጥያቄ</span>
+                                </div>
+                            </div>
+                            <div class="p-5 bg-amber-50 rounded-2xl border border-amber-100">
+                                <span class="text-xs font-bold text-amber-800 uppercase block mb-1">የተማሪ ደረጃ</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="performanceLevel" class="text-lg font-extrabold text-amber-700">መካከለኛ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section by Section breakdowns -->
+                    <div class="space-y-3">
+                        <h3 class="font-bold text-slate-800 text-sm">የፈተና ክፍሎች አፈፃፀም (Breakdown by Sections)</h3>
+                        <div id="sectionBreakdownContainer" class="space-y-3">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Teacher Contact and Email Results Panel -->
+                    <div class="bg-gradient-to-tr from-indigo-900 to-slate-900 rounded-2xl p-6 text-white space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div>
+                                <h3 class="text-lg font-bold">ውጤትህን ለምህርህ መላክ ትፈልጋለህ?</h3>
+                                <p class="text-xs text-indigo-200">የምዘና ውጤትዎን ለሚከተለው ኢሜይል ያጋሩ: <strong class="text-amber-300">mesayferedegn2@gmail.com</strong></p>
+                            </div>
+                            <button id="sendEmailBtn" class="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 rounded-xl font-bold text-sm shadow transition duration-200 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-envelope"></i> በኢሜል ላክ (Email Score)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Retry assessment action -->
+                    <div class="flex justify-center pt-4">
+                        <button id="restartExamBtn" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl font-bold text-sm transition duration-150 flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> ፈተናውን እንደገና ጀምር (Restart Exam)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Response History Log (For Teacher Inspection) -->
+            <div class="bg-white border border-slate-200 rounded-3xl shadow-lg overflow-hidden">
+                <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-indigo-600"></i> ዝርዝር መልሶች (Detailed Answer Log)
+                    </h3>
+                    <span class="text-xs text-slate-500">Teacher's View Panel</span>
+                </div>
+                <div id="fullAnswerLogList" class="p-6 divide-y divide-slate-100 max-h-[60vh] overflow-y-auto custom-scrollbar space-y-4">
+                    <!-- Dynamic rendering of 60 answers with markers of correctness -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+            <p>© 2026 Performing and Visual Arts Interactive Platform. All rights reserved.</p>
+            <p class="flex items-center gap-2">
+                Designed for Grade 3 Educational Assessment 
+                <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Database and Application Controller Logic -->
+    <script>
+        // --- 60 QUESTION MASTER DATASET (COMPLETE COVERAGE) ---
+        const EXAM_DATABASE = [
+            // PART 1: MATCHING (1-10) -> Reconstituted as interactive questions
+            {
+                id: 1,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "ወኔ ለመቀስቀስና ለማደፋፈሪያነት የሚያገለግል ዜማ የትኛው ነው?",
+                questionEnglish: "Which melody is used for inspiring courage and motivation?",
+                type: "matching",
+                correctAnswer: "ሐ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ (Fukera and Shelela)",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "ፉከራና ሽለላ የአንድን ሰው ወኔ ለመቀስቀስና ለማደፋፈሪያነት የሚያገለግሉ ባህላዊ ዜማዎች ናቸው።",
+                explanationEnglish: "Fukera and Shelela are traditional Ethiopian battle chants used to boost morale and inspire courage."
+            },
+            {
+                id: 2,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "የሴት ልጆች የአዲስ ዓመት ጨዋታ ዜማ የትኛው ነው?",
+                questionEnglish: "Which melody belongs to girls playing during New Year?",
+                type: "matching",
+                correctAnswer: "ሠ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ (Abebayehush)",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "አበባየሁሽ የሴት ልጆች የዘመን መለወጫ ወይም የአዲስ ዓመት ጨዋታ ባህላዊ ዜማ ነው።",
+                explanationEnglish: "'Abebayehush' is a traditional New Year song performed specifically by young girls."
+            },
+            {
+                id: 3,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "በአንድ ላይ ሲቀላቀሉ ቡኒ ቀለም የሚሰጡት የትኞቹ ቀለማት ናቸው?",
+                questionEnglish: "Which colors give brown when mixed together?",
+                type: "matching",
+                correctAnswer: "ረ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት (Primary Colors)",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "ሶስቱን የመጀመሪያ ደረጃ ቀለማት (ቀይ፣ ቢጫ፣ ሰማያዊ) በአንድ ላይ ስንቀላቅል ቡኒ ቀለም እናገኛለን።",
+                explanationEnglish: "Mixing all three primary colors (Red, Yellow, Blue) in equal proportions yields brown."
+            },
+            {
+                id: 4,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "ሰማያዊ፣ ወይን ጠጅ እና አረንጓዴ ምን ዓይነት ቀለማት ይባላሉ?",
+                questionEnglish: "Blue, Purple, and Green are classified as which colors?",
+                type: "matching",
+                correctAnswer: "ሰ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት (Cool Colors)",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "ሰማያዊ፣ ወይን ጠጅ እና አረንጓዴ ቀዝቃዛ ቀለማት የሚባሉ ሲሆን የተረጋጋ ስሜትን ይፈጥራሉ።",
+                explanationEnglish: "Blue, purple, and green are cool colors, evoking peace, nature, and tranquility."
+            },
+            {
+                id: 5,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "በጋራ ሳይደክሙ ለመስራት የሚያግዝ የደቦ ዜማ የትኛው ነው?",
+                questionEnglish: "Which cooperative melody helps people work together without getting tired?",
+                type: "matching",
+                correctAnswer: "ሸ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ (Work Melodies)",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "ለስራ የሚዜሙ ዜማዎች በጋራ በደቦ በሚሰራበት ጊዜ ድካምን ለመቀነስ ይረዳሉ።",
+                explanationEnglish: "Work melodies are used during group labor (Debo) to maintain tempo and ease physical fatigue."
+            },
+            {
+                id: 6,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "ለአምልኮ ዜማ ዋና ምሳሌ የሚሆን የትኛው ነው?",
+                questionEnglish: "Which is a prime example of spiritual worship melodies?",
+                type: "matching",
+                correctAnswer: "ሀ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ (Saint Yared's Chants)",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "የቅዱስ ያሬድ ዝማሬ በኢትዮጵያ ውስጥ ለአምልኮ ዜማዎች ታላቁ ምሳሌ ነው።",
+                explanationEnglish: "The sacred hymns of Saint Yared represent the cornerstone of historical worship music in Ethiopia."
+            },
+            {
+                id: 7,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "በሀዘን ወቅት በብዛት የሚዘወተር የአልባሳት ቀለም የትኛው ነው?",
+                questionEnglish: "Which color of clothing is most common during mourning?",
+                type: "matching",
+                correctAnswer: "ለ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም (Black Color)",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "ጥቁር ቀለም በብዙ ማህበረሰቦች ዘንድ የሀዘንና የለቅሶ መግለጫ ተደርጎ ይወሰዳል።",
+                explanationEnglish: "Black clothing is traditionally worn in many cultures as a visual sign of mourning and grief."
+            },
+            {
+                id: 8,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "በድሮ ጊዜ ለመዋቢያነት ያገለግሉ የነበሩ ባህላዊ ግብዓቶች የትኞቹ ናቸው?",
+                questionEnglish: "Which traditional elements were used for personal cosmetics in the past?",
+                type: "matching",
+                correctAnswer: "መ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ (Tattoos and Henna)",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "በድሮ ጊዜ ባህላዊ ንቅሳትና እንሶስላ (ሄና) ሰውነትንና እጅን ለመዋቢያነት በስፋት ያገለግሉ ነበር።",
+                explanationEnglish: "Traditionally, skin markings (tattoos) and Lawsonia inermis (ensosela/henna) were primary cosmetics."
+            },
+            {
+                id: 9,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "ስለ ሟች ታሪክ እያነሱ ለማስተዛዘን የሚቀርብ የሀዘን ዜማ የትኛው ነው?",
+                questionEnglish: "Which mournful expression highlights the history of the deceased?",
+                type: "matching",
+                correctAnswer: "በ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ (Lamentation / Mourning Song)",
+                    "ቀ": "ተውኔት (ድራማ)"
+                },
+                explanationAmharic: "ሙሾ ወይም የሀዘን እንጉርጉሮ የሟችን በጎ ተግባራት እያነሱ የሚንጎራጎርበት የልቅሶ ዜማ ነው።",
+                explanationEnglish: "Mousho or mourning chants recount the legacy and virtues of the departed soul during funerals."
+            },
+            {
+                id: 10,
+                part: 1,
+                partLabel: "ክፍል ፩፡ ማዛመድ (Matching)",
+                questionAmharic: "የማህበረሰቡን አኗኗርና አለባበስ የሚያንፀባርቅ የስነ-ጽሑፍ ዘርፍ የትኛው ነው?",
+                questionEnglish: "Which literary/performing art reflects a community's lifestyle and fashion?",
+                type: "matching",
+                correctAnswer: "ቀ",
+                options: {
+                    "ሀ": "የቅዱስ ያሬድ ዝማሬ",
+                    "ለ": "ጥቁር ቀለም",
+                    "ሐ": "ፉከራና ሽለላ",
+                    "መ": "ንቅሳትና እንሶስላ",
+                    "ሠ": "አበባየሁሽ",
+                    "ረ": "የመጀመሪያ ደረጃ ቀለማት",
+                    "ሰ": "ቀዝቃዛ ቀለማት",
+                    "ሸ": "ለስራ የሚዜም ዜማ",
+                    "በ": "ሙሾ ወይም የሀዘን እንጉርጉሮ",
+                    "ቀ": "ተውኔት (ድራማ - Drama/Theater)"
+                },
+                explanationAmharic: "ተውኔት ወይም ድራማ የማህበረሰቡን የአኗኗር ዘይቤና ባህላዊ አለባበሶች በክንዋኔ የሚያሳይ ጥበብ ነው።",
+                explanationEnglish: "Drama and theatrical acts physically portray the customs, attire, and narratives of societies."
+            },
+
+            // PART 2: FILL IN THE BLANK (11-20)
+            {
+                id: 11,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "በአንድ ሀገር ውስጥ ብዙ ዓይነት ባህሎች በሕብረት ሲኖሩ _______________ ይባላል፡፡",
+                questionEnglish: "When multiple diverse cultures coexist harmoniously in a country, it is called _______________.",
+                type: "blank",
+                correctAnswer: "ብዝሀ ባህል",
+                hint: "ብዝሀ ባህል (Multiculturalism)",
+                explanationAmharic: "ብዝሀ ባህል ማለት በርካታ የተለያዩ ባህሎች በጋራ በአንድነት መኖር ማለት ነው።",
+                explanationEnglish: "Multiculturalism refers to the peaceful co-existence of diverse cultures in a single nation."
+            },
+            {
+                id: 12,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "በጠያቂና በተጠያቂ መካከል የሚደረግ፣ ልጆችን ብልህ የሚያደርግ ባህላዊ አገር በቀል እውቀት _______________ ይባላል፡፡",
+                questionEnglish: "The indigenous question-and-answer game that sharpens children's intelligence is _______________.",
+                type: "blank",
+                correctAnswer: "እንቆቅልሽ",
+                hint: "እንቆቅልሽ (Riddle)",
+                explanationAmharic: "እንቆቅልሽ በጠያቂና በተጠያቂ መካከል የሚደረግ፣ የልጆችን የማሰብ አቅምና ብልሃት የሚያሳድግ ባህላዊ ጨዋታ ነው።",
+                explanationEnglish: "Riddles (Enkokelesh) are native mental games that promote critical thinking and sharpness in children."
+            },
+            {
+                id: 13,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "ሰማያዊ እና ቢጫ ቀለማትን እርስ በእርስ ስናቀላቅል _______________ ቀለም እናገኛለን፡፡",
+                questionEnglish: "When mixing Blue and Yellow together, we obtain _______________ color.",
+                type: "blank",
+                correctAnswer: "አረንጓዴ",
+                hint: "አረንጓዴ (Green)",
+                explanationAmharic: "ቢጫና ሰማያዊ ቀለማትን በማደባለቅ አረንጓዴ የተባለውን ሁለተኛ ደረጃ ቀለም እናገኛለን።",
+                explanationEnglish: "Combining the primary colors yellow and blue produces the secondary color green."
+            },
+            {
+                id: 14,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "ድምፃዊ ጥላሁን ገሰሰ ወደ ሙዚቃው ዓለም የገባው ገና በ _______________ ዓመቱ ነበር፡፡ (በአሃዝ ይጻፍ)",
+                questionEnglish: "Vocalist Tilahun Gessesse entered the world of music at the young age of _______________ years.",
+                type: "blank",
+                correctAnswer: "15",
+                hint: "15",
+                explanationAmharic: "ታዋቂው ድምፃዊ ጥላሁን ገሰሰ በ15 ዓመቱ ነበር ወደ ክብር ዘበኛ የሙዚቃ ክፍል በመቀላቀል ሙያው የጀመረው።",
+                explanationEnglish: "The iconic vocalist Tilahun Gessesse embarked on his professional musical journey at just 15 years of age."
+            },
+            {
+                id: 15,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "ቀለም ማለት በዓይናችን የምንመለከተው በ _______________ ሞገዶች አማካኝነት የሚፈጠር ነው፡፡",
+                questionEnglish: "Color is generated by _______________ waves which are detected by our eyes.",
+                type: "blank",
+                correctAnswer: "የብርሃን",
+                hint: "የብርሃን (Light)",
+                explanationAmharic: "ቀለም በአይናችን የሚታየው በብርሃን ጨረር ወይም ሞገዶች አማካኝነት ነው፤ ያለ ብርሃን ቀለም የለም።",
+                explanationEnglish: "Color is a sensory perception produced in the eyes by electromagnetic light waves."
+            },
+            {
+                id: 16,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "ቡሄ የ _______________ ልጆች ወቅታዊ የባህል ጨዋታ ዜማ ነው፡፡",
+                questionEnglish: "Buhe is a seasonal cultural play melody associated specifically with _______________ children.",
+                type: "blank",
+                correctAnswer: "የወንድ",
+                hint: "የወንድ (Boy)",
+                explanationAmharic: "ቡሄ በተለይ ወንድ ልጆች በጭራፍ ጅራፍ እያጮሁ፣ ዱላ ይዘው በመጨፈር የሚጫወቱት የበዓል ዜማ ነው።",
+                explanationEnglish: "Buhe is a traditional seasonal festival celebrated actively by young boys singing and cracking whips."
+            },
+            {
+                id: 17,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "ጥቁር፣ ነጭ እና ግራጫ በውስጣቸው አንድ የብርሃን ሞገድ ብቻ የማያንፀባርቁ _______________ ቀለማት ይባላሉ፡፡",
+                questionEnglish: "Black, white, and gray are categorized as _______________ colors as they reflect non-colored wavelengths.",
+                type: "blank",
+                correctAnswer: "ገለልተኛ",
+                hint: "ገለልተኛ (Neutral)",
+                explanationAmharic: "ጥቁር፣ ነጭና ግራጫ ምንም አይነት የቀለም ቀለምነት ባህሪ ስላልሌላቸው ገለልተኛ ቀለማት ይባላሉ።",
+                explanationEnglish: "Black, white, and gray are neutral (achromatic) colors because they lack saturation."
+            },
+            {
+                id: 18,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "ታዋቂው ሰዓሊ ሻምበል ለማ ጉያ ከግብርና ሙያ ተነስተው ወደ ትምህርት ቤት የገቡት በ _______________ ዓመታቸው ነበር፡፡ (በአሃዝ ይጻፍ)",
+                questionEnglish: "The famous artist Lemma Guya entered school after leaving farming at _______________ years of age.",
+                type: "blank",
+                correctAnswer: "17",
+                hint: "17",
+                explanationAmharic: "ሻምበል ለማ ጉያ በመጀመሪያ ግብርና ላይ ተሰማርተው ከቆዩ በኋላ በትልቅነታቸው በ17 ዓመታቸው ነበር ትምህርት ቤት የገቡት።",
+                explanationEnglish: "Renowned painter Captain Lemma Guya started formal schooling relatively late at the age of 17."
+            },
+            {
+                id: 19,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "ከስሜት የሚመነጭ የእንቅስቃሴ ጥበብ _______________ በመባል ይታወቃል፡፡",
+                questionEnglish: "The expressive kinetic art that originates from emotion is known as _______________.",
+                type: "blank",
+                correctAnswer: "ውዝዋዜ",
+                hint: "ውዝዋዜ (Dance)",
+                explanationAmharic: "ውዝዋዜ (ዳንስ) ከሰውነት ምትና ከውስጥ ስሜት የሚመነጭ የተዛመደ የእንቅስቃሴ ጥበብ ነው።",
+                explanationEnglish: "Dance (Wizwaze) is a rhythmic physical expression of internal emotions and cultural beats."
+            },
+            {
+                id: 20,
+                part: 2,
+                partLabel: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)",
+                questionAmharic: "በደስታና በበዓላት ጊዜ በሀገራችን በብዛት የሚዘወተረው የአልባሳት ቀለም _______________ ነው፡፡",
+                questionEnglish: "In our country, the clothing color most predominantly worn during celebrations and holidays is _______________.",
+                type: "blank",
+                correctAnswer: "ነጭ",
+                hint: "ነጭ (White)",
+                explanationAmharic: "በኢትዮጵያ በዓላትና ደስታዎች ላይ ነጭ የሀገር ባህል ልብሶች (ኩታና ካሚስ) በብዛት ይለበሳሉ።",
+                explanationEnglish: "Traditional white cotton garments are universally worn across Ethiopian communities for holidays."
+            },
+
+            // PART 3: TRUE OR FALSE (21-30)
+            {
+                id: 21,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "ብዝሃ ባህል ማለት ጥቂት ባህሎች ብቻ በአንድ አካባቢ መገኘት ማለት ነው፡፡",
+                questionEnglish: "Multiculturalism implies that only a few rare cultures exist in an area.",
+                type: "tf",
+                correctAnswer: "ሀሰት",
+                explanationAmharic: "የተሳሳተ ፍቺ ነው። ብዝሃ ባህል ማለት ብዙ የተለያዩ ባህሎች በስፋትና በክብር በጋራ መኖርን የሚያመለክት ነው።",
+                explanationEnglish: "Incorrect. Multiculturalism implies the rich coexistence of numerous diverse cultures, not just a few."
+            },
+            {
+                id: 22,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "ቀለማትን ብርሃን በሌለበት ጨለማ ሁኔታ ውስጥ በግልጽ ማየትና መለየት እንችላለን፡፡",
+                questionEnglish: "We can clearly see and distinguish colors in absolute darkness without light.",
+                type: "tf",
+                correctAnswer: "ሀሰት",
+                explanationAmharic: "ሀሰት ነው። ቀለሞች የሚፈጠሩትና በዓይን የሚለዩት በብርሃን አማካኝነት ብቻ ነው።",
+                explanationEnglish: "False. Darkness is the absence of light, meaning colors cannot be seen or analyzed without a light source."
+            },
+            {
+                id: 23,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "ሻምበል ለማ ጉያ በስዕል ስራቸው አድናቆትን ካስገኙላቸው ስራዎች መካከል “የሸክላ ገበያ” አንዱ ነው፡፡",
+                questionEnglish: "'The Clay Market' is one of the outstanding paintings that earned Captain Lemma Guya great acclaim.",
+                type: "tf",
+                correctAnswer: "እውነት",
+                explanationAmharic: "እውነት ነው። 'የሸክላ ገበያ' በቆዳ ላይ ከተሳሉ የለማ ጉያ ድንቅ ባህላዊ ስራዎች አንዱ ነው።",
+                explanationEnglish: "True. 'The Clay Market' is indeed one of his masterpiece paintings on goat skin depicting rural life."
+            },
+            {
+                id: 24,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "ሙዚቃንና መዝሙርን በተደጋጋሚ በመለማመድ ማሻሻል አያስፈልግም፡፡",
+                questionEnglish: "It is unnecessary to improve musical and vocal skills through repeated practice.",
+                type: "tf",
+                correctAnswer: "ሀሰት",
+                explanationAmharic: "ሀሰት ነው። ማንኛውም የሙዚቃና የዜማ ስራ በጥሩ ልምምድ ነው የሚዳብረውና የሚሻሻለው።",
+                explanationEnglish: "False. Regular rehearsals and structured practice are essential to master musical keys and pitch."
+            },
+            {
+                id: 25,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "የመጀመሪያ ደረጃ ቀለማትን (ቢጫ፣ ሰማያዊ、 ቀይ) ሌሎች ቀለማትን በመቀላቀል ማግኘት አይቻልም፡፡",
+                questionEnglish: "Primary colors (yellow, blue, red) cannot be created by mixing any other colors.",
+                type: "tf",
+                correctAnswer: "እውነት",
+                explanationAmharic: "እውነት ነው። የመጀመሪያ ደረጃ ቀለማት መሰረታዊ ቀለሞች በመሆናቸው ሌላን በመደባለቅ መፍጠር አይቻልም።",
+                explanationEnglish: "True. Primary colors are foundational pigments that cannot be created by mixing any other combination."
+            },
+            {
+                id: 26,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "የዕይታ ጥበባት የማህበረሰቡን ታሪክ እና ባህል ለማስተዋወቅና ጠብቆ ለማቆየት ትልቅ ሚና አላቸው፡፡",
+                questionEnglish: "Visual arts play a significant role in promoting and preserving a community's history and culture.",
+                type: "tf",
+                correctAnswer: "እውነት",
+                explanationAmharic: "እውነት ነው። ስዕሎች፣ ቅርጻ ቅርጾችና አልባሳት የታሪክ ማህደር ሆነው ያገለግላሉ።",
+                explanationEnglish: "True. Visual arts record customs and historical contexts, transferring cultural heritage across generations."
+            },
+            {
+                id: 27,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "በድሮ ጊዜ የባህል አልባሳት የሚለበሱት ለበዓላት ብቻ ሳይሆን እንደ አዘቦት (የዘወትር) ልብስ ጭምር ነበር፡፡",
+                questionEnglish: "In ancient times, cultural outfits were worn not just for holidays, but also as regular daily wear.",
+                type: "tf",
+                correctAnswer: "እውነት",
+                explanationAmharic: "እውነት ነው። የዛሬዎቹ ባህላዊ አልባሳት በጥንት ዘመን የሰዎች የእለት ተእለት መደበኛ አልባሳት ነበሩ።",
+                explanationEnglish: "True. What we preserve today as festive cultural clothing served as ordinary daily garments historically."
+            },
+            {
+                id: 28,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "የሳይንስ ትምህርትን ከዕይታ ጥበባት ጋር በጥምረት መስራት ለተማሪዎች ምንም ዓይነት ጥቅም አይሰጥም፡፡",
+                questionEnglish: "Combining scientific study with visual arts offers absolutely no benefits to students.",
+                type: "tf",
+                correctAnswer: "ሀሰት",
+                explanationAmharic: "ሀሰት ነው። ሳይንስን ከዕይታ ጥበባት ጋር ማጣመር (ለምሳሌ የእጽዋትን ክፍል መሳል) ትምህርቱን ይበልጥ ግልጽና ቀላል ያደርገዋል።",
+                explanationEnglish: "False. Integration of science and art (STEAM) aids visual comprehension and deepens spatial intellect."
+            },
+            {
+                id: 29,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "ሞቃት ቀለማት (ቢጫ፣ ቀይ፣ ብርቱካናማ) ለዓይናችን ቀድመው የመታየት አቅም አላቸው፡፡",
+                questionEnglish: "Warm colors (yellow, red, orange) have a strong visual presence and catch our eyes first.",
+                type: "tf",
+                correctAnswer: "እውነት",
+                explanationAmharic: "እውነት ነው። ሞቃት ቀለማት ሞገዳቸው ሰፊ በመሆኑ የሰዎችን ትኩረት ቀድመው የመሳብ ከፍተኛ አቅም አላቸው።",
+                explanationEnglish: "True. Warm colors have longer wavelengths, causing them to appear advanced and capture attention quickly."
+            },
+            {
+                id: 30,
+                part: 3,
+                partLabel: "ክፍል ፫፡ እውነት ወይም ሀሰት (True or False)",
+                questionAmharic: "በኢትዮጵያ የሚገኙ ብሔረሰቦች ውዝዋዜ የሚያደርጉት በደስታ ጊዜ ብቻ ነው፡፡",
+                questionEnglish: "Ethiopian ethnic groups perform traditional dances strictly during happy occasions.",
+                type: "tf",
+                correctAnswer: "ሀሰት",
+                explanationAmharic: "ሀሰት ነው። ባህላዊ ውዝዋዜዎች በደስታ፣ በስራ፣ በጀግንነት፣ በሃዘንና በልዩ ልዩ ማህበራዊ ክንዋኔዎችም ይከናወናሉ።",
+                explanationEnglish: "False. Cultural dances occur during farming, hunting, spiritual rites, and physical expressions of grief."
+            },
+
+            // PART 4: MULTIPLE CHOICE (31-60)
+            {
+                id: 31,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "የአንድ ህዝብ ወይም ህብረተሰብ ረዘም ላለ ጊዜ ይዞ ያቆየው የአኗኗር ስልት፣ አለባበስ፣ ቋንቋና ሙዚቃ ምን ይባላል?",
+                questionEnglish: "What term describes the lifestyle, dressing, language, and music preserved by a society over generations?",
+                type: "mc",
+                options: {
+                    "ሀ": "ቴክኖሎጂ",
+                    "ለ": "ባህል (Culture)",
+                    "ሐ": "ስነ-ውበት",
+                    "መ": "ድራማ"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "ባህል የአንድ ህዝብ መለያ፣ ታሪክ፣ ቋንቋ፣ አለባበስና የአኗኗር ስልት አጠቃላይ ድምር ውጤት ነው።",
+                explanationEnglish: "Culture encapsulates the cumulative heritage, customs, music, and values of a specific community."
+            },
+            {
+                id: 32,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ከሚከተሉት ውስጥ ለደስታ መግለጫነት ከሚዜሙ የሙዚቃ አይነቶች የሚመደበው የቱ ነው?",
+                questionEnglish: "Which of the following is categorized as a joyful celebratory musical genre?",
+                type: "mc",
+                options: {
+                    "ሀ": "ሙሾ",
+                    "ለ": "የሰርግ ሙዚቃ (Wedding Music)",
+                    "ሐ": "የሃዘን እንጉርጉሮ",
+                    "መ": "ቀረርቶ"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "የሰርግ ሙዚቃዎች በደስታና በአል ላይ የሚዜሙ በመሆናቸው ለደስታ መግለጫነት ይመደባሉ።",
+                explanationEnglish: "Wedding songs are positive, uplifting tracks strictly intended for celebrations and happiness."
+            },
+            {
+                id: 33,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ከሚከተሉት ውስጥ የመጀመሪያ ደረጃ ቀለም ያልሆነው የቱ ነው?",
+                questionEnglish: "Which of the following is NOT classified as a primary color?",
+                type: "mc",
+                options: {
+                    "ሀ": "ቢጫ",
+                    "ለ": "ቀይ",
+                    "ሐ": "አረንጓዴ (Green)",
+                    "መ": "ሰማያዊ"
+                },
+                correctAnswer: "ሐ",
+                explanationAmharic: "አረንጓዴ ሁለተኛ ደረጃ ቀለም እንጂ የመጀመሪያ ደረጃ ቀለም አይደለም (ቢጫና ሰማያዊን በመደባለቅ ይፈጠራል)።",
+                explanationEnglish: "Green is a secondary color produced by blending the primary colors yellow and blue."
+            },
+            {
+                id: 34,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ቀይ እና ሰማያዊ ቀለማትን እርስ በእርስ ስናቀላቅል የምናገኘው ሁለተኛ ደረጃ ቀለም ምንድነው?",
+                questionEnglish: "What secondary color do you get by mixing red and blue?",
+                type: "mc",
+                options: {
+                    "ሀ": "ብርቱካናማ",
+                    "ለ": "ወይን ጠጅ (Purple)",
+                    "ሐ": "አረንጓዴ",
+                    "መ": "ቡኒ"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "ቀይ እና ሰማያዊን በማደባለቅ ወይን ጠጅ ቀለም እናገኛለን።",
+                explanationEnglish: "Mixing the primary colors red and blue creates purple."
+            },
+            {
+                id: 35,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ከሚከተሉት ውስጥ የአምልኮ ዜማዎች የሚባሉት የትኞቹ ናቸው?",
+                questionEnglish: "Which of the following are categorized as sacred worship melodies?",
+                type: "mc",
+                options: {
+                    "ሀ": "ቅዳሴና አዛን (Qidase and Adhan)",
+                    "ለ": "ሽለላና ፉከራ",
+                    "ሐ": "ሆያ ሆዬና አበባየሁሽ",
+                    "መ": "ሙሾና እንጉርጉሮ"
+                },
+                correctAnswer: "ሀ",
+                explanationAmharic: "ቅዳሴ (የክርስቲያን) እና አዛን (የሙስሊም) ለአምልኮ የሚሰሙ ቅዱሳን ዜማዎችና ጥሪዎች ናቸው።",
+                explanationEnglish: "Qidase (Christian liturgy) and Adhan (Islamic call to prayer) are the primary models of religious chants."
+            },
+            {
+                id: 36,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ድምፃዊ ጥላሁን ገሰሰ በአማርኛ ቋንቋ ብቻ ሳይሆን በሌላ በምን ቋንቋ ጭምር አዝፍኗል?",
+                questionEnglish: "Apart from Amharic, in which other language did vocalist Tilahun Gessesse sing?",
+                type: "mc",
+                options: {
+                    "ሀ": "በትግርኛ",
+                    "ለ": "በወላይትኛ",
+                    "ሐ": "በኦሮምኛ (Afaan Oromoo)",
+                    "መ": "በጉራጊኛ"
+                },
+                correctAnswer: "ሐ",
+                explanationAmharic: "ጥላሁን ገሰሰ በርካታ እጅግ ተወዳጅ የሆኑ የኦሮምኛ ቋንቋ ሙዚቃዎችንም ተጫውቷል።",
+                explanationEnglish: "Tilahun Gessesse recorded several beautifully orchestrated tracks in Afaan Oromoo."
+            },
+            {
+                id: 37,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ከሚከተሉት ውስጥ ለዓይናችን በተረጋጋ ሁኔታ የምናያቸውና የተረጋጋ ስሜት የሚፈጥሩ 'ቀዝቃዛ ቀለማት' የትኞቹ ናቸው?",
+                questionEnglish: "Which cool colors induce a calm feeling and are visually tranquil?",
+                type: "mc",
+                options: {
+                    "ሀ": "ቀይ፣ ቢጫ፣ ብርቱካናማ",
+                    "ለ": "ነጭ፣ ጥቁር、 ግራጫ",
+                    "ሐ": "ሰማያዊ፣ ወይን ጠጅ፣ አረንጓዴ (Blue, Purple, Green)",
+                    "መ": "ቡኒና ጥቁር"
+                },
+                correctAnswer: "ሐ",
+                explanationAmharic: "ሰማያዊ፣ ወይን ጠጅና አረንጓዴ የተፈጥሮና የሰላም መግለጫ የሆኑ ቀዝቃዛ ቀለሞች ናቸው።",
+                explanationEnglish: "Blue, purple, and green reflect wavelengths that relax our visual sensors and create serenity."
+            },
+            {
+                id: 38,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "በኦርቶዶክስ ተዋህዶ እምነት ተከታዮች ዘንድ የሚከበርና በርካታ ባህላዊና ኪነ-ጥበባዊ ክዋኔዎች የሚፈፀሙበት በዓል የቱ ነው?",
+                questionEnglish: "Which festival in the Orthodox Christian community involves various traditional performance arts?",
+                type: "mc",
+                options: {
+                    "ሀ": "ቡሄ",
+                    "ለ": "የጥምቀት በዓል (Timket / Epiphany)",
+                    "ሐ": "አሸንዳ",
+                    "መ": "የልደት በዓል"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "የጥምቀት በዓል በርካታ ኪነ-ጥበባዊ፣ ሃይማኖታዊ ክዋኔዎችና የተለያዩ ህዝቦች ውዝዋዜ የሚታይበት በዓል ነው።",
+                explanationEnglish: "Timket (Epiphany) is heavily associated with outdoor liturgical songs, dancing, and art."
+            },
+            {
+                id: 39,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ሰዓሊ ሻምበል ለማ ጉያ በተለየ መንገድ በምን ዓይነት ቁስ ላይ በመሳል ነው በሰፊው የሚታወቁት?",
+                questionEnglish: "On what unique canvas surface is Captain Lemma Guya famously known for painting?",
+                type: "mc",
+                options: {
+                    "ሀ": "በቆዳ ላይ (On Goat/Cow Skin)",
+                    "ለ": "በግድግዳ ላይ",
+                    "ሐ": "በወረቀት ላይ",
+                    "መ": "በጨርቅ ላይ"
+                },
+                correctAnswer: "ሀ",
+                explanationAmharic: "ሻምበል ለማ ጉያ በፍየልና በበግ ቆዳ ላይ ባህላዊ ስዕሎችን በመሳል በአለም አቀፍ ደረጃ ይታወቃሉ።",
+                explanationEnglish: "Lemma Guya achieved international recognition for utilizing natural animal skin as his canvas."
+            },
+            {
+                id: 40,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ተውኔት ወይም ድራማ የሚለው ቃል ቀጥተኛ ትርጉሙ ምን ማለት ነው?",
+                questionEnglish: "What does the root term for 'Drama' or 'Theatrical play' literally mean?",
+                type: "mc",
+                options: {
+                    "ሀ": "ማልቀስና ማዘን",
+                    "ለ": "መጻፍና ማንበብ",
+                    "ሐ": "መወነ፣ ተጫወተ ወይም ተነጋገረ (To act/perform)",
+                    "መ": "ቀለም መቀባት"
+                },
+                correctAnswer: "ሐ",
+                explanationAmharic: "ተውኔት ማለት መወነ፣ ተጫወተ፣ ተገበረ ወይም በንግግርና በእንቅስቃሴ ገጸ-ባህሪያትን ወክሎ አሳየ ማለት ነው።",
+                explanationEnglish: "Drama originates from words meaning to act, execute, speak, or perform representations."
+            },
+            {
+                id: 41,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ከሚከተሉት ውስጥ የወንድ ልጆች ወቅታዊ የባህል ጨዋታ ዜማ የቱ ነው?",
+                questionEnglish: "Which of the following is a seasonal festival song dedicated to young boys?",
+                type: "mc",
+                options: {
+                    "ሀ": "አበባየሁሽ",
+                    "ለ": "ቡሄ (Buhe)",
+                    "ሐ": "አሸንዳ",
+                    "መ": "ጨምበላላ"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "ቡሄ በነሀሴ ወር የሚከበርና ወንድ ልጆች በቡድን እየዞሩ መዝሙር የሚጫወቱበት በዓል ነው።",
+                explanationEnglish: "Buhe is a rainy season holiday where boys gather, crack whips, and sing praise songs."
+            },
+            {
+                id: 42,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ሻምበል ለማ ጉያ ካበረከቷቸውና ከፍተኛ አድናቆት ካተረፉላቸው የስዕል ስራዎች መካከል የሚመደበው የቱ ነው?",
+                questionEnglish: "Which of the following is an acclaimed painting created by Lemma Guya?",
+                type: "mc",
+                options: {
+                    "ሀ": "'የደንከል ልጃገረድ' (The Danakil Girl)",
+                    "ለ": "'የአዲስ አበባ ገበያ'",
+                    "ሐ": "'የቅዱስ ያሬድ ዝማሬ'",
+                    "መ": "'የጥምቀት በዓል'"
+                },
+                correctAnswer: "ሀ",
+                explanationAmharic: "የደንከል ልጃገረድ በለማ ጉያ የተሳለና የባህላዊ ውበትን ገጽታ በሚገባ የሚያሳይ ዝነኛ ስዕላቸው ነው።",
+                explanationEnglish: "'The Danakil Girl' is a famous painting on hide by Lemma Guya showcasing traditional beauty."
+            },
+            {
+                id: 43,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "በአንድ አካባቢ የሚኖሩ ሰዎች እርስ በእርስ በመረዳዳትና በመተባበር በጋራ የሚሰሩት ስራ ምን ይባላል?",
+                questionEnglish: "What is cooperative community labor called, where citizens help each other accomplish tasks?",
+                type: "mc",
+                options: {
+                    "ሀ": "ጦርነት",
+                    "ለ": "ደቦ (የጋራ ስራ - Debo / Cooperative Work)",
+                    "ሐ": "ሰርግ",
+                    "መ": "ስዕል"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "ደቦ ሰዎች እርስ በርስ በመረዳዳት እርሻን ወይም ቤት መገንባትን በጋራ በፍጥነት የሚሰሩበት ባህላዊ አሰራር ነው።",
+                explanationEnglish: "Debo is an indigenous cooperative system of labor helping neighbors harvest or construct builds."
+            },
+            {
+                id: 44,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ቀለማትን ከሌሎች ትምህርቶች (ለምሳሌ ከትራፊክ ደህንነት) ጋር ስናጣምር ቀይ መብራት ምንን ይወክላል?",
+                questionEnglish: "In traffic safety integration, what does the red traffic light symbolize?",
+                type: "mc",
+                options: {
+                    "ሀ": "መንዳት/መሄድ",
+                    "ለ": "መዘጋጀት",
+                    "ሐ": "መቆም (Stop)",
+                    "መ": "መታጠፍ"
+                },
+                correctAnswer: "ሐ",
+                explanationAmharic: "በትራፊክ ህግጋት ውስጥ ቀይ መብራት አደጋን ለመከላከል መቆምን ወይም 'አቁም' የሚለውን ምልክት ይወክላል።",
+                explanationEnglish: "In traffic signaling, the color red communicates an absolute command to stop."
+            },
+            {
+                id: 45,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ባህልን መግለጫ መንገዶች ከሆኑት የዕይታ ጥበባት ውጤቶች መካከል በዋናነት የሚጠቀሰው የቱ ነው?",
+                questionEnglish: "Which physical visual art outcome is primarily used to express cultural identity?",
+                type: "mc",
+                options: {
+                    "ሀ": "አልባሳት (የባህል ልብሶች - Traditional Attire)",
+                    "ለ": "መኪና",
+                    "ሐ": "ስልክ",
+                    "መ": "ፋብሪካ"
+                },
+                correctAnswer: "ሀ",
+                explanationAmharic: "የባህል አልባሳት የአንድን ማህበረሰብ ማንነትና ውበት በግልጽ የሚያሳዩ ታላቅ የዕይታ ጥበብ ውጤቶች ናቸው።",
+                explanationEnglish: "Traditional costumes represent a vital form of material visual art that signifies cultural heritage."
+            },
+            {
+                id: 46,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "በድሮ ጊዜ ሰዎች ለቤታቸው ውበት ሲሉ በግድግዳ ላይ ምን ያደርጉ ነበር?",
+                questionEnglish: "In the past, what did people do to decorate their house walls for aesthetic beauty?",
+                type: "mc",
+                options: {
+                    "ሀ": "የህትመት ፖስተር ይለጥፉ ነበር",
+                    "ለ": "ስዕል ይስሉ ነበር (Painted Murals/Art)",
+                    "ሐ": "በብረት ይሸፍኑ ነበር",
+                    "መ": "ምንም አያደርጉም ነበር"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "በጥንት ጊዜ ሰዎች በቤታቸው ግድግዳና በዋሻዎች ላይ የተፈጥሮ ቀለማትን ተጠቅመው ስዕሎችን ይስሉ ነበር።",
+                explanationEnglish: "Historically, humans adorned home walls and caves with beautiful paintings and murals."
+            },
+            {
+                id: 47,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ስለ ታዋቂው ድምፃዊ ጥላሁን ገሰሰ የህይወት ታሪክ የሚተርከው መጽሐፍ ርዕስ ማን ይባላል?",
+                questionEnglish: "What is the title of the biography book written about the legendary singer Tilahun Gessesse?",
+                type: "mc",
+                options: {
+                    "ሀ": "የኪነ-ጥበብ ሰው",
+                    "ለ": "የሽለላ ንጉስ",
+                    "ሐ": "የኢትዮጵያ የሙዚቃ ንጉስ (The King of Ethiopian Music)",
+                    "መ": "የታሪክ ማስታወሻ"
+                },
+                correctAnswer: "ሐ",
+                explanationAmharic: "ታላቁ ድምፃዊ ጥላሁን ገሰሰ 'የኢትዮጵያ የሙዚቃ ንጉስ' በሚል የህይወት ታሪክ መጽሐፍ ተጽፎለታል።",
+                explanationEnglish: "Tilahun Gessesse's historic biography is beautifully compiled under the title 'The King of Ethiopian Music'."
+            },
+            {
+                id: 48,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ቢጫ እና ቀይ ቀለማትን እርስ በእርስ በማቀላቀል የምናገኘው ሁለተኛ ደረጃ ቀለም የቱ ነው?",
+                questionEnglish: "What secondary color is produced by mixing yellow and red?",
+                type: "mc",
+                options: {
+                    "ሀ": "አረንጓዴ",
+                    "ለ": "ወይን ጠጅ",
+                    "ሐ": "ብርቱካናማ (Orange)",
+                    "መ": "ቡኒ"
+                },
+                correctAnswer: "ሐ",
+                explanationAmharic: "ቀይና ቢጫ መሰረታዊ ቀለማትን በአንድ ላይ ማደባለቅ ብርቱካናማ ቀለም ይሰጠናል።",
+                explanationEnglish: "Mixing the primary pigments red and yellow creates secondary orange."
+            },
+            {
+                id: 49,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "በጥምቀት በዓል ወቅት በብዛት ከሚጨፈሩትና ከተለያዩ አካባቢዎች ከመጡት የአማርኛ ባህላዊ ዘፈኖች መካከል የማይመደበው የቱ ነው?",
+                questionEnglish: "Which of the following is NOT a traditional Ethiopian Amharic music genre seen during Timket?",
+                type: "mc",
+                options: {
+                    "ሀ": "የወሎና የጎጃም",
+                    "ለ": "የጎንደርና የምንጃር",
+                    "ሐ": "የሸዋና የወለጋ (የኦሮሞ)",
+                    "መ": "የውጭ ሀገር ዘፈን (Foreign/International Pop)"
+                },
+                correctAnswer: "መ",
+                explanationAmharic: "የውጭ ሀገር ዘፈኖች የሃገራችን ጥንታዊ ባህላዊ ዘፈኖች ስላልሆኑ በባህላዊው ጥምቀት በዓል ውስጥ አይካተቱም።",
+                explanationEnglish: "Foreign contemporary pop songs do not belong to the indigenous repertoire performed during Timket."
+            },
+            {
+                id: 50,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ሻምበል ለማ ጉያ ከውትድርና ሙያ በፊት መጀመሪያ ሊሰማሩበት አስበው የነበረው ሙያ ምን ነበር?",
+                questionEnglish: "What profession did Lemma Guya initially plan to pursue before joining the military?",
+                type: "mc",
+                options: {
+                    "ሀ": "የሀኪምነት ሙያ",
+                    "ለ": "የመምህርነት ሙያ (Teaching Profession)",
+                    "ሐ": "የነጋዴነት ሙያ",
+                    "መ": "የአብራሪነት ሙያ"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "ለማ ጉያ ከመኮንንነታቸውና ከሰዓሊነታቸው በፊት በአስተማሪነት ትምህርት ሰልጥነው የማስተማር ፍላጎት ነበራቸው።",
+                explanationEnglish: "Before his notable military and fine art careers, Lemma Guya originally trained to become a teacher."
+            },
+            {
+                id: 51,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ከሚከተሉት ውስጥ ልጆች አካባቢያቸውን፣ እንስሳትንና ተፈጥሮን እንዲያውቁ የሚያደርግ አገር በቀል ጨዋታ የቱ ነው?",
+                questionEnglish: "Which local game encourages children to observe animals, environment, and nature?",
+                type: "mc",
+                options: {
+                    "ሀ": "ፉከራ",
+                    "ለ": "እንቆቅልሽ (Riddles)",
+                    "ሐ": "ሙሾ",
+                    "መ": "ሽለላ"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "እንቆቅልሾች ተፈጥሮን፣ ሰብሎችንና እንስሳትን በምሳሌያዊ ጥያቄ በማቅረብ ህፃናት አካባቢያቸውን እንዲመረምሩ ያግዛሉ።",
+                explanationEnglish: "Riddles present nature in analogical formats, stimulating kids to inspect their surroundings."
+            },
+            {
+                id: 52,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "'ቀይ ዘንዶ ዋሻ ውስጥ ተጋድሞ' ለሚለው እንቆቅልሽ ትክክለኛው ፍቺ (መልስ) ምንድነው?",
+                questionEnglish: "What is the answer to the traditional riddle: 'A red dragon lying asleep inside a cave'?",
+                type: "mc",
+                options: {
+                    "ሀ": "እሳት",
+                    "ለ": "ምላስ (Tongue inside mouth)",
+                    "ሐ": "በርበሬ",
+                    "መ": "ደም"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "'ቀይ ዘንዶ' የተባለው ምላስ ሲሆን 'ዋሻው' ደግሞ አፋችንን ይወክላል።",
+                explanationEnglish: "The 'red dragon' refers to the tongue, while the 'cave' represents the human mouth."
+            },
+            {
+                id: 53,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "የዕይታ ጥበባትን ከሌሎች ትምህርቶች ጋር በምናጣምርበት ወቅት ጥቅሙ ምንድነው?",
+                questionEnglish: "What is the key benefit of integrating visual arts with other academic subjects?",
+                type: "mc",
+                options: {
+                    "ሀ": "ትምህርቱን ቀላል በሆነ መንገድ ለመረዳት ይረዳል (Helps easily understand the subject)",
+                    "ለ": "ትምህርቱን ከባድ ያደርገዋል",
+                    "ሐ": "ተማሪዎችን ያደናግራል",
+                    "መ": "ምንም ጥቅም የለውም"
+                },
+                correctAnswer: "ሀ",
+                explanationAmharic: "ስዕላዊና ጥበባዊ ማሳያዎች ረቂቅ የሆኑ ሳይንሳዊና ታሪካዊ ፅንሰ-ሀሳቦችን በቀላሉ ለመረዳት ይረዳሉ።",
+                explanationEnglish: "Visual illustrations make abstract intellectual subjects tangible and easy to digest."
+            },
+            {
+                id: 54,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "በከተማችን አዲስ አበባ በብዛት ከሚዘወተሩና ከሚጨፈሩ የውዝዋዜ አይነቶች መካከል የሚመደበው የቱ ነው?",
+                questionEnglish: "Which traditional dances are frequently celebrated and performed in Addis Ababa?",
+                type: "mc",
+                options: {
+                    "ሀ": "የጉራጊኛና የወላይትኛ",
+                    "ለ": "የአማርኛና የትግርኛ",
+                    "ሐ": "የኦሮምኛ",
+                    "መ": "ሁሉም መልስ ናቸው (All of the above)"
+                },
+                correctAnswer: "መ",
+                explanationAmharic: "አዲስ አበባ የሁሉም ብሔረሰቦች መኖሪያ እንደመሆኗ መጠን ሁሉም የባህል ጭፈራዎች በሰፊው ይዘወተራሉ።",
+                explanationEnglish: "Addis Ababa is a cosmopolitan hub where all traditional dances are embraced and celebrated."
+            },
+            {
+                id: 55,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "በድሮ ጊዜ በስፋት ጥቅም ላይ ይውሉ ከነበሩት ባህላዊ ጌጣጌጦች መካከል የሚመደበው የቱ ነው?",
+                questionEnglish: "Which of the following are traditional Ethiopian decorative jewelry worn in the past?",
+                type: "mc",
+                options: {
+                    "ሀ": "አምባርና ዶቃ",
+                    "ለ": "አሸንክታብና ቀለበት",
+                    "ሐ": "የፕላስቲክ የእጅ ሰዓት",
+                    "መ": "ሀ እና ለ ትክክል ናቸው (Both A and B)"
+                },
+                correctAnswer: "መ",
+                explanationAmharic: "አምባር፣ ዶቃ፣ አሸንክታብ እና ባህላዊ ብረት ቀለበቶች የጥንት ሰዎች ዋነኛ ማጌጫዎች ነበሩ።",
+                explanationEnglish: "Traditional bracelets (Ambar), beads (Doqa), and amulets (Ashenkitab) were classic accessories."
+            },
+            {
+                id: 56,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ቀለማት በተለያዩ ማህበረሰቦች ዘንድ ያላቸው ትርጉም ምን ዓይነት ነው?",
+                questionEnglish: "What is true about the meaning of colors across different cultural societies?",
+                type: "mc",
+                options: {
+                    "ሀ": "ሁል ጊዜ ተመሳሳይ ነው",
+                    "ለ": "የተለያየ ውክልና እና ትርጉም አላቸው (Have diverse symbolic meanings)",
+                    "ሐ": "ቀለማት ምንም ትርጉም የላቸውም",
+                    "መ": "በሁሉም ቦታ የሀዘን መግለጫ ናቸው"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "እያንዳንዱ ማህበረሰብ ለቀለማት የሚሰጠው ባህላዊ ትርጉምና ምሳሌያዊነት ይለያያል።",
+                explanationEnglish: "Color symbolism is culturally relative; a single color holds diverse meanings globally."
+            },
+            {
+                id: 57,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "'እንዲህ ቢሉ አትታይ እንዲህ ቢሉ አትታይ' ለሚለው የባህል እንቆቅልሽ መልሱ ምንድነው?",
+                questionEnglish: "Solve the riddle: 'No matter how much you turn, you can never see it directly'.",
+                type: "mc",
+                options: {
+                    "ሀ": "ጥላ",
+                    "ለ": "ጨለማ",
+                    "ሐ": "ጆሮ (Ear)",
+                    "መ": "አይን"
+                },
+                correctAnswer: "ሐ",
+                explanationAmharic: "አንድ ሰው የራሱን ጆሮ ያለ መስታወት ለማየት ቢሞክር በፍጹም በራሱ አይን ማየት አይችልም።",
+                explanationEnglish: "An individual can never lay direct eyes on their own ears without optical assistance."
+            },
+            {
+                id: 58,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "የሰዎችን የአኗኗር ዘይቤ፣ መልከአምድራዊ አቀማመጥና ባህል ታሳቢ አድርገው የሚሰሩ የዕይታ ጥበብ ውጤቶች የትኞቹ ናቸው?",
+                questionEnglish: "Which visual art designs are shaped directly by geographic and cultural environments?",
+                type: "mc",
+                options: {
+                    "ሀ": "የባህል ቤቶች አሰራር (Traditional Architecture)",
+                    "ለ": "ዘመናዊ ስልኮች",
+                    "ሐ": "የፋብሪካ ጫማዎች",
+                    "መ": "አውሮፕላኖች"
+                },
+                correctAnswer: "ሀ",
+                explanationAmharic: "የባህል ቤቶች (ለምሳሌ የጎጆዎች፣ የቱኩል) አሰራር በአካባቢው የአየር ንብረትና ቁሳቁስ ላይ ተመስርቶ የሚሰራ ጥበብ ነው።",
+                explanationEnglish: "Traditional huts and shelters (Tukul) are built using local natural elements matching the climate."
+            },
+            {
+                id: 59,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "በጥንታዊ ማህበረሰብ ውስጥ ሰዎች ስዕል ለመሳል ወይም ለመዋቢያነት የሚጠቀሙባቸው ግብዓቶች ምን ዓይነት ነበሩ?",
+                questionEnglish: "What kind of resources did prehistoric humans use to make pigment paints or cosmetics?",
+                type: "mc",
+                options: {
+                    "ሀ": "የፋብሪካ ኬሚካሎች",
+                    "ለ": "ተፈጥሯዊ የሆኑ ግብዓቶች (Natural/Organic Materials)",
+                    "ሐ": "የህትመት ውጤቶች",
+                    "መ": "የፕላስቲክ ውጤቶች"
+                },
+                correctAnswer: "ለ",
+                explanationAmharic: "የጥንት ሰዎች ከተክሎች ጭማቂ፣ ከአፈር፣ ከድንጋይና ከከሰል የሚገኙ ተፈጥሯዊ ግብዓቶችን ለቀለም መስሪያነት ይጠቀሙ ነበር።",
+                explanationEnglish: "Prehistoric societies processed plants, minerals, and charcoal to produce pure organic pigments."
+            },
+            {
+                id: 60,
+                part: 4,
+                partLabel: "ክፍል ፬፡ ምርጫ (Multiple Choice)",
+                questionAmharic: "ጥበብ በርካታ ሙያዎችን በማካተት ጠለቅ ያለ እውቀትንና ማስተዋልን የሚፈልግ የሰው ልጅ የአዕምሮ ውጤት ሲሆን ምን ተብሎ ይገለጻል?",
+                questionEnglish: "What is the intellectual human pursuit that combines creative skill, emotion, and aesthetics called?",
+                type: "mc",
+                options: {
+                    "ሀ": "ስነ-ውበት (Aesthetics / Artistry)",
+                    "ለ": "ስነ-ፍጥረት",
+                    "ሐ": "ስነ-ቁምነገር",
+                    "መ": "ስነ-አሃዝ"
+                },
+                correctAnswer: "ሀ",
+                explanationAmharic: "ስነ-ውበት የአዕምሮን ምናብ፣ እውቀትንና ክህሎትን አጣምሮ የሚይዝ የአርትና የጥበብ ፍልስፍናዊ ትንታኔ ነው።",
+                explanationEnglish: "Aesthetics (Sene-Wubet) refers to the exploration of artistic taste, emotional beauty, and creations."
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let currentQuestionIndex = 0;
+        let studentResponses = {}; // format: { questionId: { selected: "ሀ", isCorrect: true, isFlagged: false } }
+        let studentDetails = { name: "", id: "", section: "" };
+
+        // DOM elements cache
+        const startScreen = document.getElementById("startScreen");
+        const quizScreen = document.getElementById("quizScreen");
+        const resultScreen = document.getElementById("resultScreen");
+
+        const studentRegisterForm = document.getElementById("studentRegisterForm");
+        const studentNameInput = document.getElementById("studentName");
+        const studentIdInput = document.getElementById("studentId");
+        const studentClassInput = document.getElementById("studentClass");
+        const activeUserBadge = document.getElementById("activeUserBadge");
+
+        const progressPercent = document.getElementById("progressPercent");
+        const progressCount = document.getElementById("progressCount");
+        const progressBarFill = document.getElementById("progressBarFill");
+
+        const mapPart1 = document.getElementById("mapPart1");
+        const mapPart2 = document.getElementById("mapPart2");
+        const mapPart3 = document.getElementById("mapPart3");
+        const mapPart4 = document.getElementById("mapPart4");
+
+        const questionCategoryHeader = document.getElementById("questionCategoryHeader");
+        const questionNumLabel = document.getElementById("questionNumLabel");
+        const questionTextAmharic = document.getElementById("questionTextAmharic");
+        const questionTextEnglish = document.getElementById("questionTextEnglish");
+        const dynamicInputContainer = document.getElementById("dynamicInputContainer");
+
+        const checkAnswerBtn = document.getElementById("checkAnswerBtn");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const finalSubmitBtn = document.getElementById("finalSubmitBtn");
+        const flagReviewBtn = document.getElementById("flagReviewBtn");
+
+        const feedbackCard = document.getElementById("feedbackCard");
+        const feedbackBanner = document.getElementById("feedbackBanner");
+        const feedbackStatusText = document.getElementById("feedbackStatusText");
+        const feedbackStatusIcon = document.getElementById("feedbackStatusIcon");
+        const explanationAmharic = document.getElementById("explanationAmharic");
+        const explanationEnglish = document.getElementById("explanationEnglish");
+
+        const resStudentName = document.getElementById("resStudentName");
+        const resStudentId = document.getElementById("resStudentId");
+        const resStudentClass = document.getElementById("resStudentClass");
+        const scoreCircle = document.getElementById("scoreCircle");
+        const scorePercentValue = document.getElementById("scorePercentValue");
+        const correctScoreCount = document.getElementById("correctScoreCount");
+        const wrongScoreCount = document.getElementById("wrongScoreCount");
+        const skippedScoreCount = document.getElementById("skippedScoreCount");
+        const performanceLevel = document.getElementById("performanceLevel");
+        const sectionBreakdownContainer = document.getElementById("sectionBreakdownContainer");
+        const fullAnswerLogList = document.getElementById("fullAnswerLogList");
+        const sendEmailBtn = document.getElementById("sendEmailBtn");
+        const restartExamBtn = document.getElementById("restartExamBtn");
+
+        const narratorBtn = document.getElementById("narratorBtn");
+        const narratorIcon = document.getElementById("narratorIcon");
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            initNavigationMaps();
+            setupEventListeners();
+        };
+
+        // --- NAVIGATION MAP GENERATOR ---
+        function initNavigationMaps() {
+            mapPart1.innerHTML = "";
+            mapPart2.innerHTML = "";
+            mapPart3.innerHTML = "";
+            mapPart4.innerHTML = "";
+
+            EXAM_DATABASE.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.id = `map-btn-${q.id}`;
+                btn.className = "w-10 h-10 rounded-xl text-xs font-bold border transition duration-150 shadow-sm flex items-center justify-center bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100";
+                btn.innerText = q.id;
+                btn.onclick = () => jumpToQuestion(idx);
+
+                if (q.part === 1) mapPart1.appendChild(btn);
+                else if (q.part === 2) mapPart2.appendChild(btn);
+                else if (q.part === 3) mapPart3.appendChild(btn);
+                else if (q.part === 4) mapPart4.appendChild(btn);
+            });
+        }
+
+        // --- EVENT LISTENERS ---
+        function setupEventListeners() {
+            // Form Submit (Start Exam)
+            studentRegisterForm.onsubmit = function(e) {
+                e.preventDefault();
+                studentDetails.name = studentNameInput.value.trim();
+                studentDetails.id = studentIdInput.value.trim();
+                studentDetails.section = studentClassInput.value;
+
+                activeUserBadge.innerText = studentDetails.name;
+                
+                // Show Quiz screen
+                startScreen.classList.add("hidden");
+                quizScreen.classList.remove("hidden");
+
+                renderQuestion(0);
+                updateNavigationMapUI();
+            };
+
+            // Checking Answers
+            checkAnswerBtn.onclick = function() {
+                evaluateAndRevealAnswer();
+            };
+
+            // Previous Question
+            prevBtn.onclick = function() {
+                if (currentQuestionIndex > 0) {
+                    jumpToQuestion(currentQuestionIndex - 1);
+                }
+            };
+
+            // Next Question / Skip
+            nextBtn.onclick = function() {
+                if (currentQuestionIndex < EXAM_DATABASE.length - 1) {
+                    jumpToQuestion(currentQuestionIndex + 1);
+                }
+            };
+
+            // Flag for review
+            flagReviewBtn.onclick = function() {
+                const q = EXAM_DATABASE[currentQuestionIndex];
+                if (!studentResponses[q.id]) {
+                    studentResponses[q.id] = { selected: null, isCorrect: false, isFlagged: false };
+                }
+                studentResponses[q.id].isFlagged = !studentResponses[q.id].isFlagged;
+                updateNavigationMapUI();
+                renderQuestion(currentQuestionIndex);
+            };
+
+            // Final Submit Button Click
+            finalSubmitBtn.onclick = function() {
+                const totalAnswered = Object.keys(studentResponses).filter(k => studentResponses[k].selected !== null).length;
+                if (totalAnswered < EXAM_DATABASE.length) {
+                    const confirmSubmit = confirm(`ሁሉንም ጥያቄዎች አልመለስክም! የተመለሱ፡ ${totalAnswered}/60። ፈተናውን አሁኑኑ ማቅረብ ትፈልጋለህ?`);
+                    if (!confirmSubmit) return;
+                } else {
+                    const confirmSubmit = confirm("ፈተናውን ለማስረከብ እርግጠኛ ነህ?");
+                    if (!confirmSubmit) return;
+                }
+                processSubmission();
+            };
+
+            // Restart Exam
+            restartExamBtn.onclick = function() {
+                if (confirm("እርግጠኛ ነህ ፈተናውን እንደገና መጀመር ትፈልጋለህ? የሁሉም ምላሾች ውጤት ይጠፋል።")) {
+                    studentResponses = {};
+                    currentQuestionIndex = 0;
+                    resultScreen.classList.add("hidden");
+                    startScreen.classList.remove("hidden");
+                    studentRegisterForm.reset();
+                    initNavigationMaps();
+                }
+            };
+
+            // Email Button
+            sendEmailBtn.onclick = function() {
+                triggerEmailSubmission();
+            };
+
+            // Narrator trigger
+            narratorBtn.onclick = function() {
+                narrateExplanation();
+            };
+        }
+
+        // --- QUESTION NAVIGATION CONTROLLER ---
+        function jumpToQuestion(index) {
+            currentQuestionIndex = index;
+            renderQuestion(index);
+            updateNavigationMapUI();
+        }
+
+        // --- RENDER CURRENT ACTIVE QUESTION ---
+        function renderQuestion(index) {
+            const q = EXAM_DATABASE[index];
+            
+            // Clean up old classes
+            feedbackCard.classList.add("hidden");
+            feedbackCard.classList.remove("scale-100", "opacity-100");
+            feedbackCard.classList.add("scale-95", "opacity-0");
+
+            // Header labels
+            document.getElementById("quizSectionBadge").innerText = q.partLabel;
+            questionCategoryHeader.innerText = `Part ${q.part}`;
+            questionNumLabel.innerText = `ጥያቄ ${index + 1} ከ ${EXAM_DATABASE.length}`;
+            questionTextAmharic.innerText = q.questionAmharic;
+            questionTextEnglish.innerText = q.questionEnglish;
+
+            // Generate Input Forms based on Category Type
+            dynamicInputContainer.innerHTML = "";
+
+            // Check if student already responded
+            const response = studentResponses[q.id];
+            const hasChecked = response && response.selected !== null && response.hasChecked;
+
+            if (q.type === "mc" || q.type === "matching") {
+                const optionsGrid = document.createElement("div");
+                optionsGrid.className = "space-y-3";
+
+                Object.keys(q.options).forEach(key => {
+                    const val = q.options[key];
+                    const optBtn = document.createElement("button");
+                    optBtn.type = "button";
+                    optBtn.className = "w-full text-left p-4 rounded-xl border-2 transition duration-150 flex items-center justify-between group ";
+                    
+                    // Style logic
+                    if (hasChecked) {
+                        // Answer is checked & locked
+                        if (key === q.correctAnswer) {
+                            // Correct item
+                            optBtn.className += "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                        } else if (response.selected === key) {
+                            // Student selected incorrect item
+                            optBtn.className += "border-red-500 bg-red-50 text-red-900";
+                        } else {
+                            optBtn.className += "border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed";
+                        }
+                        optBtn.disabled = true;
+                    } else {
+                        // Interactive state
+                        const isSelected = response && response.selected === key;
+                        if (isSelected) {
+                            optBtn.className += "border-amber-500 bg-amber-50 text-amber-950 font-bold ring-2 ring-amber-500/30";
+                        } else {
+                            optBtn.className += "border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700";
+                        }
+                    }
+
+                    // Options Inner Layout
+                    let optionContent = `
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-amber-100 flex items-center justify-center text-xs font-bold text-slate-600 transition-colors ${response && response.selected === key ? 'bg-amber-200 text-amber-800' : ''}">${key}</span>
+                            <span class="text-sm font-semibold">${val}</span>
+                        </div>
+                    `;
+
+                    if (hasChecked) {
+                        if (key === q.correctAnswer) {
+                            optionContent += `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+                        } else if (response.selected === key) {
+                            optionContent += `<i class="fa-solid fa-circle-xmark text-red-600 text-lg"></i>`;
+                        }
+                    } else {
+                        optionContent += `<span class="w-4 h-4 rounded-full border-2 border-slate-300 group-hover:border-slate-400 flex items-center justify-center transition-all ${response && response.selected === key ? 'border-amber-500 bg-amber-500' : ''}"></span>`;
+                    }
+
+                    optBtn.innerHTML = optionContent;
+                    optBtn.onclick = () => selectOption(q.id, key);
+                    optionsGrid.appendChild(optBtn);
+                });
+                dynamicInputContainer.appendChild(optionsGrid);
+
+            } else if (q.type === "tf") {
+                const tfGrid = document.createElement("div");
+                tfGrid.className = "grid grid-cols-2 gap-4";
+
+                const choices = ["እውነት", "ሀሰት"];
+                choices.forEach(val => {
+                    const choiceBtn = document.createElement("button");
+                    choiceBtn.type = "button";
+                    choiceBtn.className = "p-5 rounded-2xl border-2 font-bold text-base transition-all duration-150 flex flex-col items-center justify-center gap-2 group ";
+
+                    const isCorrectChoice = val === q.correctAnswer;
+                    const isSelectedChoice = response && response.selected === val;
+
+                    if (hasChecked) {
+                        if (isCorrectChoice) {
+                            choiceBtn.className += "border-emerald-500 bg-emerald-50 text-emerald-900";
+                        } else if (isSelectedChoice) {
+                            choiceBtn.className += "border-red-500 bg-red-50 text-red-900";
+                        } else {
+                            choiceBtn.className += "border-slate-200 bg-slate-50 text-slate-300 cursor-not-allowed";
+                        }
+                        choiceBtn.disabled = true;
+                    } else {
+                        const isSelected = response && response.selected === val;
+                        if (isSelected) {
+                            choiceBtn.className += "border-amber-500 bg-amber-50 text-amber-950 shadow-md ring-2 ring-amber-500/20";
+                        } else {
+                            choiceBtn.className += "border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700";
+                        }
+                    }
+
+                    // Content design
+                    const iconClass = val === "እውነት" ? "fa-circle-check text-emerald-500" : "fa-circle-xmark text-red-500";
+                    choiceBtn.innerHTML = `
+                        <i class="fa-solid ${iconClass} text-2xl group-hover:scale-110 transition-transform"></i>
+                        <span>${val}</span>
+                    `;
+
+                    choiceBtn.onclick = () => selectOption(q.id, val);
+                    tfGrid.appendChild(choiceBtn);
+                });
+                dynamicInputContainer.appendChild(tfGrid);
+
+            } else if (q.type === "blank") {
+                const blankForm = document.createElement("div");
+                blankForm.className = "space-y-3";
+
+                const textInput = document.createElement("input");
+                textInput.type = "text";
+                textInput.placeholder = "መልስዎን እዚህ ይፃፉ... (Write Amharic term)";
+                textInput.className = "w-full px-5 py-4 border-2 border-slate-200 rounded-2xl text-base font-bold outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all";
+                textInput.value = response ? (response.selected || "") : "";
+
+                if (hasChecked) {
+                    textInput.disabled = true;
+                    if (response.isCorrect) {
+                        textInput.className += " border-emerald-500 bg-emerald-50 text-emerald-900";
+                    } else {
+                        textInput.className += " border-red-500 bg-red-50 text-red-900";
+                    }
+                }
+
+                // Add small suggestion hint to help 3rd graders on language specifics
+                const hintBox = document.createElement("p");
+                hintBox.className = "text-xs text-slate-400 mt-1 flex items-center gap-1 font-medium";
+                hintBox.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-500 animate-pulse"></i> <strong>የፍንጭ ቃል:</strong> ${q.hint}`;
+
+                blankForm.appendChild(textInput);
+                blankForm.appendChild(hintBox);
+
+                // For blank text inputs, listen to changes immediately
+                textInput.oninput = function() {
+                    const textVal = textInput.value.trim();
+                    if (!studentResponses[q.id]) {
+                        studentResponses[q.id] = { selected: null, isCorrect: false, isFlagged: false };
+                    }
+                    studentResponses[q.id].selected = textVal;
+                    updateNavigationMapUI();
+                };
+
+                dynamicInputContainer.appendChild(blankForm);
+            }
+
+            // Flag state decoration
+            if (response && response.isFlagged) {
+                flagReviewBtn.innerHTML = `<i class="fa-solid fa-flag text-purple-600"></i> ምልክት ተደርጓል (Flagged for Review)`;
+                flagReviewBtn.className = "mt-6 w-full py-2.5 border border-purple-300 text-purple-800 bg-purple-100 hover:bg-purple-200 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition duration-200";
+            } else {
+                flagReviewBtn.innerHTML = `<i class="fa-regular fa-flag"></i> ይህንን ጥያቄ ምልክት አድርግ (Flag for Review)`;
+                flagReviewBtn.className = "mt-6 w-full py-2.5 border border-purple-200 text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition duration-200";
+            }
+
+            // Show or hide feedback panel
+            if (hasChecked) {
+                revealFeedbackCard(q, response);
+                checkAnswerBtn.classList.add("hidden");
+            } else {
+                checkAnswerBtn.classList.remove("hidden");
+            }
+
+            // Progress computations
+            const answeredCount = Object.keys(studentResponses).filter(k => studentResponses[k].selected !== null).length;
+            const percentage = Math.round((answeredCount / EXAM_DATABASE.length) * 100);
+            progressPercent.innerText = `${percentage}% Completed`;
+            progressCount.innerText = `${answeredCount} / 60`;
+            progressBarFill.style.width = `${percentage}%`;
+        }
+
+        // --- RESPONSE RECORDING ---
+        function selectOption(questionId, selectedValue) {
+            if (!studentResponses[questionId]) {
+                studentResponses[questionId] = { selected: null, isCorrect: false, isFlagged: false };
+            }
+
+            // If already checked, lock inputs
+            if (studentResponses[questionId].hasChecked) return;
+
+            studentResponses[questionId].selected = selectedValue;
+            renderQuestion(currentQuestionIndex);
+            updateNavigationMapUI();
+        }
+
+        // --- INSTANT ACTION CHECKER ---
+        function evaluateAndRevealAnswer() {
+            const q = EXAM_DATABASE[currentQuestionIndex];
+            const response = studentResponses[q.id];
+
+            if (!response || response.selected === null || response.selected === "") {
+                alert("እባክዎ መጀመሪያ መልስዎን ይምረጡ ወይም ያስገቡ! (Please select or type an answer first)");
+                return;
+            }
+
+            let isCorrect = false;
+            if (q.type === "blank") {
+                // Strict white space removal & case tolerance for standardizing text match
+                const cleanedAnswer = q.correctAnswer.trim().toLowerCase();
+                const cleanedStudent = response.selected.trim().toLowerCase();
+                isCorrect = cleanedStudent === cleanedAnswer;
+            } else {
+                isCorrect = response.selected === q.correctAnswer;
+            }
+
+            response.isCorrect = isCorrect;
+            response.hasChecked = true;
+
+            // Rerender to lock and show feedback
+            renderQuestion(currentQuestionIndex);
+            updateNavigationMapUI();
+        }
+
+        // --- FEEDBACK PANEL UI TRANSITION ---
+        function revealFeedbackCard(q, response) {
+            explanationAmharic.innerText = q.explanationAmharic;
+            explanationEnglish.innerText = q.explanationEnglish;
+
+            if (response.isCorrect) {
+                feedbackBanner.className = "px-6 py-3 bg-emerald-600 text-white font-bold flex items-center justify-between text-sm";
+                feedbackStatusText.innerText = "ትክክለኛ መልስ! (Correct Answer!)";
+                feedbackStatusIcon.className = "fa-solid fa-circle-check text-lg";
+                feedbackCard.className = "block border border-emerald-200 bg-white rounded-3xl shadow-md overflow-hidden transform transition-all duration-300";
+            } else {
+                feedbackBanner.className = "px-6 py-3 bg-red-600 text-white font-bold flex items-center justify-between text-sm";
+                feedbackStatusText.innerText = `የተሳሳተ መልስ! ትክክለኛው መልስ፡ ${q.correctAnswer} (Incorrect!)`;
+                feedbackStatusIcon.className = "fa-solid fa-circle-exclamation text-lg";
+                feedbackCard.className = "block border border-red-200 bg-white rounded-3xl shadow-md overflow-hidden transform transition-all duration-300";
+            }
+
+            // Slide up animation trigger
+            setTimeout(() => {
+                feedbackCard.classList.remove("scale-95", "opacity-0");
+                feedbackCard.classList.add("scale-100", "opacity-100");
+            }, 50);
+        }
+
+        // --- UPDATE SIDEBAR MAP STYLING ---
+        function updateNavigationMapUI() {
+            EXAM_DATABASE.forEach(q => {
+                const btn = document.getElementById(`map-btn-${q.id}`);
+                if (!btn) return;
+
+                const response = studentResponses[q.id];
+                const isCurrent = currentQuestionIndex === EXAM_DATABASE.indexOf(q);
+
+                // Defaults reset
+                btn.className = "w-10 h-10 rounded-xl text-xs font-bold border transition duration-150 shadow-sm flex items-center justify-center ";
+
+                if (isCurrent) {
+                    btn.className += "bg-amber-500 border-amber-600 text-white ring-2 ring-amber-500/20";
+                } else if (response && response.isFlagged) {
+                    btn.className += "bg-purple-500 border-purple-600 text-white";
+                } else if (response && response.hasChecked) {
+                    if (response.isCorrect) {
+                        btn.className += "bg-emerald-500 border-emerald-600 text-white";
+                    } else {
+                        btn.className += "bg-red-500 border-red-600 text-white";
+                    }
+                } else if (response && response.selected !== null && response.selected !== "") {
+                    // Answered but not checked yet
+                    btn.className += "bg-slate-700 border-slate-800 text-white";
+                } else {
+                    // Unanswered
+                    btn.className += "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200";
+                }
+            });
+        }
+
+        // --- BRITTISH NARRATOR (SPEECH SYNTHESIS ENGINE) ---
+        function narrateExplanation() {
+            const q = EXAM_DATABASE[currentQuestionIndex];
+            if (!('speechSynthesis' in window)) {
+                alert("ይቅርታ፣ ይህ አሳሽ ድምፅ ማብራሪያን አይደግፍም (Text-to-speech not supported on this browser).");
+                return;
+            }
+
+            // Stop any ongoing speech
+            window.speechSynthesis.cancel();
+
+            // Set up Narrator Icon Animation
+            narratorIcon.className = "fa-solid fa-volume-high text-amber-500 animate-bounce";
+            narratorBtn.classList.add("ring-2", "ring-amber-500");
+
+            // English explanation recitation
+            const narrationText = `Question ${q.id}. ${q.questionEnglish}. The correct explanation is: ${q.explanationEnglish}`;
+            const utterance = new SpeechSynthesisUtterance(narrationText);
+            
+            // Try to find British accent voice ('en-GB')
+            const voices = window.speechSynthesis.getVoices();
+            const britishVoice = voices.find(voice => voice.lang.includes('en-GB') || voice.name.toLowerCase().includes('british') || voice.name.toLowerCase().includes('united kingdom'));
+            
+            if (britishVoice) {
+                utterance.voice = britishVoice;
+            }
+            
+            utterance.rate = 0.95; // Golden clear tempo
+            utterance.pitch = 1.05; // Friendly gold tone
+
+            utterance.onend = function() {
+                narratorIcon.className = "fa-solid fa-volume-high text-amber-400";
+                narratorBtn.classList.remove("ring-2", "ring-amber-500");
+            };
+
+            utterance.onerror = function() {
+                narratorIcon.className = "fa-solid fa-volume-high text-amber-400";
+                narratorBtn.classList.remove("ring-2", "ring-amber-500");
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Trigger loading voices dynamically for browsers that populate async
+        if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = () => {
+                const voices = window.speechSynthesis.getVoices();
+                if (voices.some(v => v.lang.includes('en-GB'))) {
+                    document.getElementById("narratorControl").classList.remove("hidden");
+                    document.getElementById("narratorControl").classList.add("flex");
+                }
+            };
+        }
+
+        // --- SUBMISSION EVALUATION PROCESSOR ---
+        function processSubmission() {
+            window.speechSynthesis.cancel();
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+
+            // Calculate metrics
+            let totalQuestions = EXAM_DATABASE.length;
+            let correctCount = 0;
+            let wrongCount = 0;
+            let skippedCount = 0;
+
+            let partBreakdowns = {
+                1: { total: 0, correct: 0, title: "ክፍል ፩፡ ማዛመድ (Matching)" },
+                2: { total: 0, correct: 0, title: "ክፍል ፪፡ ክፍት ቦታ መሙላት (Fill-in-the-Blank)" },
+                3: { total: 0, correct: 0, title: "ክፍል ፫፡ እውነት/ሀሰት (True or False)" },
+                4: { total: 0, correct: 0, title: "ክፍል ፬፡ ምርጫ (Multiple Choice)" }
+            };
+
+            EXAM_DATABASE.forEach(q => {
+                const res = studentResponses[q.id];
+                partBreakdowns[q.part].total += 1;
+
+                if (!res || res.selected === null || res.selected === "") {
+                    skippedCount += 1;
+                } else {
+                    // Check if checked or evaluate fresh in memory
+                    let isCorrect = false;
+                    if (q.type === "blank") {
+                        isCorrect = res.selected.trim().toLowerCase() === q.correctAnswer.trim().toLowerCase();
+                    } else {
+                        isCorrect = res.selected === q.correctAnswer;
+                    }
+
+                    if (isCorrect) {
+                        correctCount += 1;
+                        partBreakdowns[q.part].correct += 1;
+                    } else {
+                        wrongCount += 1;
+                    }
+                }
+            });
+
+            // Set up scoreboard metrics
+            const scorePercentage = Math.round((correctCount / totalQuestions) * 100);
+            
+            resStudentName.innerText = studentDetails.name;
+            resStudentId.innerText = studentDetails.id;
+            resStudentClass.innerText = `ክፍል 3-${studentDetails.section}`;
+
+            correctScoreCount.innerText = correctCount;
+            wrongScoreCount.innerText = wrongCount;
+            skippedScoreCount.innerText = skippedCount;
+            scorePercentValue.innerText = `${scorePercentage}%`;
+
+            // Performance Level Logic
+            let perfText = "";
+            let strokeColor = "#059669"; // Green
+            if (scorePercentage >= 85) {
+                perfText = "ከፍተኛ የላቀ ደረጃ (Excellent)";
+                strokeColor = "#10B981"; // Emerald
+            } else if (scorePercentage >= 65) {
+                perfText = "መካከለኛ ደረጃ (V. Good)";
+                strokeColor = "#F59E0B"; // Amber
+            } else if (scorePercentage >= 50) {
+                perfText = "አጥጋቢ ደረጃ (Satisfactory)";
+                strokeColor = "#EF4444"; // Red
+            } else {
+                perfText = "ደካማ ደረጃ (Needs Improvement)";
+                strokeColor = "#991B1B"; // Dark Red
+            }
+            performanceLevel.innerText = perfText;
+
+            // Render Animated Circular score graph
+            const radius = 64;
+            const circumference = 2 * Math.PI * radius; // Approx 402
+            const offset = circumference - (scorePercentage / 100) * circumference;
+            scoreCircle.style.strokeDashoffset = offset;
+            scoreCircle.style.stroke = strokeColor;
+
+            // Section Breakdown UI Insertion
+            sectionBreakdownContainer.innerHTML = "";
+            Object.keys(partBreakdowns).forEach(key => {
+                const part = partBreakdowns[key];
+                const pct = Math.round((part.correct / part.total) * 100) || 0;
+                
+                let barColor = "bg-emerald-500";
+                if (pct < 50) barColor = "bg-red-500";
+                else if (pct < 75) barColor = "bg-amber-500";
+
+                const sectionRow = document.createElement("div");
+                sectionRow.className = "space-y-1.5 p-3.5 bg-slate-50 border border-slate-100 rounded-xl";
+                sectionRow.innerHTML = `
+                    <div class="flex justify-between text-xs font-bold text-slate-700">
+                        <span>${part.title}</span>
+                        <span>${part.correct}/${part.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="h-full ${barColor}" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                sectionBreakdownContainer.appendChild(sectionRow);
+            });
+
+            // Detailed Response Log Rendering
+            fullAnswerLogList.innerHTML = "";
+            EXAM_DATABASE.forEach(q => {
+                const res = studentResponses[q.id];
+                const logItem = document.createElement("div");
+                logItem.className = "py-4 flex flex-col md:flex-row md:items-start md:justify-between gap-4";
+
+                const isAnswered = res && res.selected !== null && res.selected !== "";
+                let isCorrect = false;
+                if (isAnswered) {
+                    if (q.type === "blank") {
+                        isCorrect = res.selected.trim().toLowerCase() === q.correctAnswer.trim().toLowerCase();
+                    } else {
+                        isCorrect = res.selected === q.correctAnswer;
+                    }
+                }
+
+                const statusBadge = isCorrect 
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check"></i> Correct</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800"><i class="fa-solid fa-circle-xmark"></i> Incorrect</span>`;
+
+                logItem.innerHTML = `
+                    <div class="space-y-1.5 max-w-[80%]">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded bg-slate-800 text-white font-bold text-xs flex items-center justify-center">${q.id}</span>
+                            <span class="text-xs font-semibold text-slate-400 uppercase">${q.partLabel}</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800">${q.questionAmharic}</p>
+                        <p class="text-xs text-slate-400 italic">${q.questionEnglish}</p>
+                        <div class="text-xs space-y-1 p-2.5 bg-slate-50 border border-slate-100 rounded-xl mt-2">
+                            <p class="text-slate-600"><strong>የተማሪው ምላሽ (Your Answer):</strong> <span class="font-bold text-slate-900">${isAnswered ? res.selected : 'የታለፈ/ያልተመለሰ (Skipped)'}</span></p>
+                            <p class="text-slate-600"><strong>ትክክለኛው መልስ (Correct Answer):</strong> <span class="font-bold text-emerald-700">${q.correctAnswer}</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        ${statusBadge}
+                    </div>
+                `;
+                fullAnswerLogList.appendChild(logItem);
+            });
+        }
+
+        // --- EMAIL SCRIPT TRIGGER ---
+        function triggerEmailSubmission() {
+            const totalQuestions = EXAM_DATABASE.length;
+            let correctCount = 0;
+            let wrongCount = 0;
+            let skippedCount = 0;
+
+            let logData = "";
+            EXAM_DATABASE.forEach(q => {
+                const res = studentResponses[q.id];
+                const isAnswered = res && res.selected !== null && res.selected !== "";
+                let isCorrect = false;
+                if (isAnswered) {
+                    if (q.type === "blank") {
+                        isCorrect = res.selected.trim().toLowerCase() === q.correctAnswer.trim().toLowerCase();
+                    } else {
+                        isCorrect = res.selected === q.correctAnswer;
+                    }
+                }
+
+                if (isCorrect) correctCount++;
+                else if (!isAnswered) skippedCount++;
+                else wrongCount++;
+
+                logData += `Question ${q.id}: Student selected "${isAnswered ? res.selected : 'Skipped'}" [Correct option: "${q.correctAnswer}"] - Result: ${isCorrect ? 'CORRECT' : 'INCORRECT'}\r\n`;
+            });
+
+            const scorePercent = Math.round((correctCount / totalQuestions) * 100);
+
+            const emailSubject = `PVA Exam Grade 3 Model Result: ${studentDetails.name} (ID: ${studentDetails.id})`;
+            const emailBody = `DEAR TEACHER,\r\n\r\nHere is the detailed evaluation response for the Grade 3 Performing and Visual Arts (PVA) exam:\r\n\r\n` +
+                              `========================================\r\n` +
+                              `STUDENT DETAILS:\r\n` +
+                              `========================================\r\n` +
+                              `Full Name: ${studentDetails.name}\r\n` +
+                              `Student ID: ${studentDetails.id}\r\n` +
+                              `Section: 3-${studentDetails.section}\r\n\r\n` +
+                              `========================================\r\n` +
+                              `CORE METRICS REPORT:\r\n` +
+                              `========================================\r\n` +
+                              `Overall Percentage: ${scorePercent}%\r\n` +
+                              `Correct Responses: ${correctCount} / 60\r\n` +
+                              `Incorrect Responses: ${wrongCount} / 60\r\n` +
+                              `Skipped Questions: ${skippedCount} / 60\r\n\r\n` +
+                              `========================================\r\n` +
+                              `DETAILED RESPONSE LOG:\r\n` +
+                              `========================================\r\n` +
+                              logData + 
+                              `\r\nGenerated automatically by the PVA Interactive Platform.\r\n`;
+
+            const encodedSubject = encodeURIComponent(emailSubject);
+            const encodedBody = encodeURIComponent(emailBody);
+            
+            // Build the mailto link
+            window.location.href = `mailto:mesayferedegn2@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
+        }
+    </script>
+</body>
+</html>
